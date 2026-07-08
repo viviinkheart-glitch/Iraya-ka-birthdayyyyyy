@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <title>Happy 20th Birthday Wifeyyyy! 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Great+Vibes&family=Nunito:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Nunito', sans-serif !important;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #0a0a1a;
+            min-height: 100vh;
+            padding: 20px 20px 50px;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        #star-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        #petal-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 5;
+        }
+
+        .section-card {
+            background: rgba(20, 15, 45, 0.92);
+            backdrop-filter: blur(8px);
+            border-radius: 48px;
+            padding: 28px 24px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px -8px rgba(0, 0, 0, 0.8), 0 0 0 2px rgba(255, 215, 0, 0.2), 0 0 40px rgba(255, 215, 0, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            transition: all 0.3s;
+        }
+
+        .section-card h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: #f7d44a;
+            text-shadow: 0 0 30px #f7d44a44;
+            line-height: 1.2;
+        }
+
+        .section-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #f7d44a;
+            text-shadow: 0 0 20px #f7d44a33;
+        }
+
+        .section-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: #f7d44a;
+        }
+
+        .btn-primary {
+            background: #f7d44a;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: 900;
+            font-size: 1.1rem;
+            color: #0a0a1a;
+            margin-top: 20px;
+            width: fit-content;
+            cursor: pointer;
+            transition: all 0.15s;
+            box-shadow: 0 6px 0 #b8961e, 0 8px 30px #f7d44a33;
+            transform: translateY(-2px);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Nunito', sans-serif;
+        }
+        .btn-primary:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #b8961e;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid #f7d44a;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #f7d44a;
+            margin-top: 16px;
+            width: fit-content;
+            cursor: pointer;
+            transition: 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Nunito', sans-serif;
+            text-decoration: none;
+        }
+        .btn-secondary:active {
+            transform: scale(0.96);
+        }
+
+        .hidden { display: none !important; }
+
+        .heartbeat-meter {
+            background: rgba(20, 15, 45, 0.9);
+            border-radius: 60px;
+            padding: 12px 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .heartbeat-label {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ff6b8a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .heartbeat-label .heart-icon {
+            display: inline-block;
+            animation: pulseHeart 1s infinite alternate;
+        }
+        @keyframes pulseHeart {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.3); }
+        }
+        .heartbeat-bar-bg {
+            flex: 1;
+            height: 10px;
+            background: #2a1f3a;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        .heartbeat-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b8a, #f7d44a);
+            border-radius: 20px;
+            transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 0 20px #ff6b8a66;
+        }
+        .heartbeat-percent {
+            font-weight: 700;
+            min-width: 45px;
+            text-align: right;
+            color: #f7d44a;
+        }
+
+        .instruction-bubble {
+            background: rgba(255, 215, 0, 0.08);
+            border: 2px dashed rgba(255, 215, 0, 0.3);
+            border-radius: 40px;
+            padding: 12px 18px;
+            margin: 15px 0;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #f7d44a;
+        }
+
+        .shooting-star {
+            position: fixed;
+            font-size: 56px;
+            cursor: pointer;
+            z-index: 200;
+            filter: drop-shadow(0 0 30px #f7d44a88);
+            animation: starFloat 5s infinite alternate ease-in-out;
+            pointer-events: auto;
+            transition: transform 0.1s;
+        }
+        @keyframes starFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, -30px) scale(1.1); }
+        }
+
+        .star-catch-message {
+            background: rgba(247, 212, 74, 0.2);
+            border: 2px solid #f7d44a;
+            padding: 12px 24px;
+            border-radius: 60px;
+            display: inline-block;
+            font-weight: 700;
+            color: #f7d44a;
+        }
+
+        .book-container {
+            position: relative;
+            min-height: 300px;
+            margin: 20px 0;
+        }
+        .book-page {
+            background: rgba(30, 20, 60, 0.9);
+            border-radius: 24px;
+            padding: 24px 20px;
+            border: 2px solid rgba(255, 215, 0, 0.15);
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: all 0.4s;
+        }
+        .book-page .page-number {
+            font-size: 0.8rem;
+            opacity: 0.4;
+            margin-top: 12px;
+            font-family: 'Playfair Display', serif;
+        }
+        .book-page p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            font-family: 'Playfair Display', serif;
+            color: #f0e6d0;
+        }
+        .book-page .page-emoji {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+        .book-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+            gap: 12px;
+        }
+        .book-nav button {
+            background: rgba(247, 212, 74, 0.15);
+            border: 2px solid #f7d44a;
+            padding: 10px 20px;
+            border-radius: 40px;
+            color: #f7d44a;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.15s;
+            font-size: 0.9rem;
+        }
+        .book-nav button:active {
+            transform: scale(0.95);
+        }
+        .book-nav .page-dots {
+            display: flex;
+            gap: 8px;
+        }
+        .book-nav .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            transition: 0.3s;
+        }
+        .book-nav .dot.active {
+            background: #f7d44a;
+            box-shadow: 0 0 15px #f7d44a66;
+        }
+
+        .envelope-container {
+            text-align: center;
+            padding: 20px 0;
+        }
+        .envelope {
+            font-size: 100px;
+            cursor: pointer;
+            display: inline-block;
+            transition: 0.3s;
+            filter: drop-shadow(0 8px 20px rgba(0,0,0,0.5));
+        }
+        .envelope:active {
+            transform: scale(0.9);
+        }
+        .envelope.opened {
+            animation: envelopeOpen 0.6s forwards;
+        }
+        @keyframes envelopeOpen {
+            0% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(-5deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        .letter-content {
+            background: rgba(30, 20, 60, 0.9);
+            border-radius: 24px;
+            padding: 24px 20px;
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            margin-top: 16px;
+            font-family: 'Playfair Display', serif;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            color: #f0e6d0;
+        }
+
+        .roast-item {
+            background: rgba(20, 15, 45, 0.6);
+            padding: 14px 18px;
+            border-radius: 30px;
+            margin: 12px 0;
+            border-left: 6px solid #f7d44a;
+            font-size: 1rem;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .quiz-option {
+            background: rgba(30, 20, 60, 0.8);
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            border-radius: 50px;
+            padding: 12px 18px;
+            margin: 8px 0;
+            width: 100%;
+            text-align: left;
+            color: #fff;
+            font-weight: 600;
+            transition: 0.1s;
+            cursor: pointer;
+        }
+        .quiz-option:active { transform: scale(0.97); }
+        .quiz-option.correct { background: rgba(46, 125, 100, 0.5); border-color: #7ae0a0; }
+        .quiz-option.wrong { background: rgba(125, 46, 46, 0.5); border-color: #e07a7a; }
+        .quiz-feedback {
+            margin-top: 12px;
+            font-weight: bold;
+            min-height: 40px;
+            font-size: 1rem;
+            color: #f7d44a;
+        }
+
+        .music-card {
+            background: rgba(30, 20, 60, 0.6);
+            border-radius: 24px;
+            padding: 20px;
+            margin: 16px 0;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+        }
+        .music-card .song-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #f7d44a;
+        }
+        .music-card .song-artist {
+            opacity: 0.7;
+            font-size: 0.95rem;
+        }
+        .music-card .song-lyrics {
+            font-style: italic;
+            opacity: 0.8;
+            margin: 12px 0;
+            padding: 12px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 16px;
+            font-family: 'Playfair Display', serif;
+            line-height: 1.8;
+        }
+        .music-card .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 16px;
+            margin: 12px 0;
+        }
+        .music-card .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 16px;
+        }
+
+        .hug-container {
+            text-align: center;
+            padding: 20px 0;
+        }
+        .hug-emoji {
+            font-size: 80px;
+            display: inline-block;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .hug-emoji:active {
+            transform: scale(1.3);
+        }
+        .hug-message {
+            margin-top: 12px;
+            font-size: 1.1rem;
+            color: #ff6b8a;
+        }
+
+        .confetti-piece {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 28px;
+            animation: confettiFall linear forwards;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(-30px) rotate(0deg) scale(0.5); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg) scale(1); opacity: 0; }
+        }
+
+        .signature {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 0.85rem;
+            opacity: 0.4;
+        }
+
+        .moon-display {
+            text-align: center;
+            font-size: 1.1rem;
+            background: rgba(20, 15, 45, 0.6);
+            border-radius: 40px;
+            padding: 16px;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            margin: 16px 0;
+        }
+        .moon-display .moons-count {
+            font-size: 2.5rem;
+            font-family: 'Great Vibes', cursive;
+            color: #f7d44a;
+        }
+
+        .ice-cream-float {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            font-size: 2.5rem;
+            animation: floatUpIceCream 3.5s ease-out forwards;
+        }
+        @keyframes floatUpIceCream {
+            0% { transform: translateY(0) rotate(0deg) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(20deg) scale(1); opacity: 0; }
+        }
+
+        @media (max-width: 480px) {
+            .section-card { padding: 20px 16px; }
+            .section-card h1 { font-size: 2.8rem; }
+            .book-page p { font-size: 0.95rem; }
+            .letter-content { font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="star-canvas"></canvas>
+<canvas id="petal-canvas"></canvas>
+
+<div class="container">
+    <div class="heartbeat-meter">
+        <span class="heartbeat-label">
+            <span class="heart-icon">💕</span> Our Love
+        </span>
+        <div class="heartbeat-bar-bg">
+            <div class="heartbeat-fill" id="heartFill" style="width:0%;"></div>
+        </div>
+        <span class="heartbeat-percent" id="heartPercent">0%</span>
+    </div>
+
+    <!-- SECTION 1: STAR WELCOME -->
+    <div id="section1" class="section-card" style="text-align:center;">
+        <div style="font-size:3rem; margin-bottom:8px;">✨</div>
+        <h1>Happy 20th Birthday</h1>
+        <h1 style="font-size:3.2rem; color:#ff6b8a; text-shadow:0 0 40px #ff6b8a55;">Wifeyyyy!</h1>
+        <p style="font-size:1.2rem; margin:8px 0; opacity:0.8;">From your favourite person ever 💕</p>
+        <div class="instruction-bubble">
+            ✨ Click the shooting star to catch it! ✨
+        </div>
+        <div id="starCatchZone" style="min-height:60px; margin:10px 0;">
+            <div id="catchMsg"></div>
+        </div>
+        <button id="next1Btn" class="btn-primary hidden">💫 LET'S GO! 💫</button>
+        <div class="signature">Made with 💕 by your Wifey</div>
+    </div>
+
+    <!-- SECTION 2: STORY OF US -->
+    <div id="section2" class="section-card hidden">
+        <h2>📖 The Story of Us</h2>
+        <p style="opacity:0.6; margin-bottom:12px;">A love story written in the stars 🌙</p>
+        <div class="book-container" id="bookContainer">
+            <div class="book-page" id="bookPage">
+                <span class="page-emoji">💬</span>
+                <p id="bookText">Loading...</p>
+                <div class="page-number" id="pageNumber">Page 1/4</div>
+            </div>
+            <div class="book-nav">
+                <button id="bookPrev">◀ Previous</button>
+                <div class="page-dots" id="pageDots">
+                    <span class="dot active" data-page="0"></span>
+                    <span class="dot" data-page="1"></span>
+                    <span class="dot" data-page="2"></span>
+                    <span class="dot" data-page="3"></span>
+                </div>
+                <button id="bookNext">Next ▶</button>
+            </div>
+            <div style="text-align:center; margin-top:12px; font-size:0.8rem; opacity:0.4;">
+                🍦 Click the ice cream below for a sweet surprise!
+            </div>
+            <div style="text-align:center; font-size:3rem; cursor:pointer; margin:8px 0;" id="iceCreamSurprise">🍦</div>
+        </div>
+        <button id="next2Btn" class="btn-primary hidden">💌 NEXT 💌</button>
+        <div class="signature">Made with 💕 by your Wifey</div>
+    </div>
+
+    <!-- SECTION 3: LOVE LETTER -->
+    <div id="section3" class="section-card hidden" style="text-align:center;">
+        <h2>💌 A Love Letter For You</h2>
+        <p style="opacity:0.6;">Open when you need a reminder of how loved you are</p>
+        <div class="envelope-container">
+            <div class="envelope" id="envelope">✉️</div>
+        </div>
+        <div id="letterDisplay" class="letter-content hidden">
+            <p style="font-family:'Great Vibes', cursive; font-size:1.6rem; color:#f7d44a; margin-bottom:12px;">My dearest Wifeyyyy,</p>
+            <p>I still can't believe it's been this long. From strangers on Telegram to being each other's favourite person. Through our rants, our laughs, our random calls and our love for each other... you've become my safe space.</p>
+            <br>
+            <p>Even though we're miles apart, you feel closer than anyone. Thank you for being you. Thank you for being mine.</p>
+            <br>
+            <p style="font-family:'Great Vibes', cursive; font-size:1.4rem; color:#ff6b8a;">Happy 20th. I love you, Wifeyyyy. 💕</p>
+        </div>
+        <button id="next3Btn" class="btn-primary hidden">🌹 NEXT 🌹</button>
+        <div class="signature">Made with 💕 by your Wifey</div>
+    </div>
+
+    <!-- SECTION 4: ROASTS -->
+    <div id="section4" class="section-card hidden">
+        <h2>😂 Because I Love You</h2>
+        <p style="opacity:0.6;">A little roast for my favourite person</p>
+        <div class="roast-item">💕 "yaar... ye kitni awesome hai yaar" - Wifey, probably every single day</div>
+        <div class="roast-item">💕 Your rants about those certain people? ICONIC. I live for them.</div>
+        <div class="roast-item">💕 You hate men from time to time... and honestly? Valid.</div>
+        <div class="roast-item">💕 You say you're "chill" but you're literally the most passionate person I know</div>
+        <div class="roast-item">💕 You turned 20 and I'm still convinced you're 17 at heart 🥹</div>
+        <div class="roast-item" style="border-left-color:#ff6b8a;">💕 And the best part? You're mine. Forever. 💕</div>
+        <button id="next4Btn" class="btn-primary">💫 QUIZ TIME 💫</button>
+        <div class="signature">Made with 💕 by your Wifey</div>
+    </div>
+
+    <!-- SECTION 5: QUIZ -->
+    <div id="section5" class="section-card hidden">
+        <h2>💫 The Wifeyyyy Quiz</h2>
+        <p style="opacity:0.6;">How well do you know us? (I know you'll get 100% 😉)</p>
+        <div id="quizArea"></div>
+        <div id="quizFeedback" class="quiz-feedback"></div>
+        <button id="next5Btn" class="btn-primary hidden">🎵 NEXT 🎵</button>
+        <div class="signature">Made with 💕 by your Wifey</div>
+    </div>
+
+    <!-- SECTION 6: MUSIC + HUG (UPDATED WITH EMBED) -->
+    <div id="section6" class="section-card hidden">
+        <h2>🎵 A Song For You</h2>
+        <p style="opacity:0.6;">Because music speaks what hearts feel</p>
+        <div class="music-card">
+            <div class="song-title">🎶 Maskara</div>
+            <div class="song-artist">by A.R. Rahman &amp; Others</div>
+            <div class="song-lyrics">
+                "Kahan se ho laayi aisi shokh adaayein<br>
+                Tumhi se bani hain ye tumhi ko banaayein<br>
+                Jhoothe bahaanon se chahtein jataye<br>
+                Baaz na aaye ji baaz na aaye<br>
+                Kahan se se ho laayi aisi shokh adaayein<br>
+                Tumhi se shikaayatein tumhi ko duaayein<br>
+                Kaho ji main kya karun laad jo aaye<br>
+                Samajh na aaye ji samajh na aaye"
+            </div>
+            <!-- YouTube Embed that starts at 2:30 -->
+            <div class="video-wrapper">
+                <iframe 
+                    src="https://www.youtube.com/embed/ZrUze7V0isA?start=150&autoplay=0" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+            <p style="font-size:0.8rem; opacity:0.4; margin-top:8px;">💕 Play this and think of me 💕</p>
+            <p style="font-size:0.7rem; opacity:0.3;">Starts at 2:30 - the most beautiful part ✨</p>
+        </div>
+
+        <h2 style="font-size:1.5rem; margin-top:24px;">🫂 A Virtual Hug</h2>
+        <p style="opacity:0.6;">Click the hug to send love across the miles</p>
+        <div class="hug-container">
+            <span class="hug-emoji" id="hugEmoji">🫂</span>
+            <div id="hugMessage" class="hug-message hidden">Sending you all my love from here 💕</div>
+        </div>
+        <button id="next6Btn" class="btn-primary hidden">✨ CELEBRATE ✨</button>
+        <div class="signature">Made with 💕 by your Wifey</div>
+    </div>
+
+    <!-- SECTION 7: GRAND CELEBRATION -->
+    <div id="section7" class="section-card hidden" style="text-align:center;">
+        <h2 style="font-size:2.5rem; font-family:'Great Vibes', cursive;">🎊 HAPPY 20TH WIFEYYYY! 🎊</h2>
+        <div class="moon-display">
+            🌙 We've shared <span class="moons-count" id="moonsCount">0</span> moons together
+            <br><span style="font-size:0.8rem; opacity:0.6;">Since 27 February 2026 💕</span>
+        </div>
+        <div style="font-size:1.2rem; margin:20px 0; line-height:2;">
+            💕 You're 20 and still my favourite person<br>
+            💕 Forever grateful to Telegram for bringing us together<br>
+            💕 Thank you for being YOU<br>
+            💕 I love you, Wifeyyyy. Always.
+        </div>
+        <button id="celebrateBtn" class="btn-primary" style="font-size:1.4rem; padding:16px 40px; margin:16px 0;">
+            🎊 LET'S CELEBRATE! 🎊
+        </button>
+        <div id="finalMessage" style="margin-top:20px; font-size:1.3rem; color:#ff6b8a; font-family:'Great Vibes', cursive;"></div>
+        <div class="signature">Made with 💕 by your Wifey</div>
+    </div>
+</div>
+
+<script>
+    // ---------- PROGRESS ----------
+    let progress = {1: false, 2: false, 3: false, 4: false, 5: false, 6: false, 7: false};
+    let currentSection = 1;
+    const sections = [null, document.getElementById('section1'), document.getElementById('section2'), document.getElementById('section3'), document.getElementById('section4'), document.getElementById('section5'), document.getElementById('section6'), document.getElementById('section7')];
+
+    function updateHeartbeat() {
+        let completed = 0;
+        for (let i = 1; i <= 7; i++) if (progress[i]) completed++;
+        let percent = Math.min(completed / 6 * 100, 100);
+        document.getElementById('heartFill').style.width = percent + '%';
+        document.getElementById('heartPercent').innerText = Math.round(percent) + '%';
+    }
+    function completeSection(num) {
+        if (!progress[num]) { progress[num] = true; updateHeartbeat(); }
+    }
+    function showSection(num) {
+        for (let i = 1; i <= 7; i++) { if (sections[i]) sections[i].classList.add('hidden'); }
+        if (sections[num]) sections[num].classList.remove('hidden');
+        currentSection = num;
+        if (num === 1) initStarCatch();
+        if (num === 2) initBook();
+        if (num === 5) renderQuiz();
+        if (num === 7) initMoons();
+    }
+
+    // ---------- SECTION 1: Shooting Star ----------
+    let starCaught = false;
+    let starElement = null;
+    function initStarCatch() {
+        if (starCaught) return;
+        if (starElement) starElement.remove();
+        starElement = document.createElement('div');
+        starElement.className = 'shooting-star';
+        starElement.innerText = '⭐';
+        starElement.style.left = Math.random() * (window.innerWidth - 80) + 'px';
+        starElement.style.top = Math.random() * (window.innerHeight - 200) + 100 + 'px';
+        document.body.appendChild(starElement);
+        starElement.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!starCaught) {
+                starCaught = true;
+                starElement.remove();
+                document.getElementById('catchMsg').innerHTML = '<div class="star-catch-message">✨ You caught my heart! 💕</div>';
+                document.getElementById('next1Btn').classList.remove('hidden');
+                completeSection(1);
+            }
+        });
+    }
+
+    // ---------- SECTION 2: Book ----------
+    const bookPages = [
+        { emoji: '💬', text: 'When Krishna bhaiya added me to Lotus Peace gc it was our first interaction. From day 1 she decided I\'d be her wifey. I left the group within a week but she invited me back. And somehow we never stopped talking since.' },
+        { emoji: '🍦', text: 'At first it was normal group voice calls where I fell in love with her voice cuz it\'s so damn cute and she found mine cute. And our love for ice creams made us bond even more!! And then those group voice chats turned into personal calls and the rant sessions made life so much easier.' },
+        { emoji: '🌙', text: 'The age gap never mattered for us. We always loved and treated each other as friends — "wifeys" yk. And when she sent me ice creams, it was the first time someone sent me ice creams online. It was a huge deal for me. I\'ll never forget that.' },
+        { emoji: '🎂', text: 'My Wifeyyyy is 20! And my heart is so full I don\'t even have words. I want her to grow more and more!! And I hope she gets all the love she deserves and more!! I\'ll always love her!!' }
+    ];
+    let currentPage = 0;
+
+    function initBook() {
+        currentPage = 0;
+        renderBookPage();
+        document.getElementById('bookPrev').onclick = () => { if (currentPage > 0) { currentPage--; renderBookPage(); } };
+        document.getElementById('bookNext').onclick = () => { if (currentPage < bookPages.length - 1) { currentPage++; renderBookPage(); } };
+        document.getElementById('iceCreamSurprise').onclick = function() {
+            for (let i = 0; i < 12; i++) {
+                setTimeout(() => {
+                    const ice = document.createElement('div');
+                    ice.className = 'ice-cream-float';
+                    ice.innerText = ['🍦', '🍨', '🍧', '🍦'][Math.floor(Math.random() * 4)];
+                    ice.style.left = (10 + Math.random() * 80) + 'vw';
+                    ice.style.bottom = '-20px';
+                    document.body.appendChild(ice);
+                    setTimeout(() => ice.remove(), 4000);
+                }, i * 150);
+            }
+        };
+        document.getElementById('bookNext').addEventListener('click', function checkComplete() {
+            if (currentPage === bookPages.length - 1) {
+                document.getElementById('next2Btn').classList.remove('hidden');
+                completeSection(2);
+            }
+        });
+    }
+
+    function renderBookPage() {
+        const page = bookPages[currentPage];
+        document.getElementById('bookText').innerHTML = page.text;
+        document.getElementById('pageNumber').innerText = `Page ${currentPage+1}/${bookPages.length}`;
+        document.querySelectorAll('.dot').forEach((dot, idx) => {
+            dot.classList.toggle('active', idx === currentPage);
+        });
+        if (currentPage === bookPages.length - 1) {
+            document.getElementById('next2Btn').classList.remove('hidden');
+            completeSection(2);
+        }
+    }
+
+    // ---------- SECTION 3: Envelope ----------
+    let letterOpened = false;
+    document.getElementById('envelope').onclick = function() {
+        if (!letterOpened) {
+            letterOpened = true;
+            this.classList.add('opened');
+            this.innerText = '💌';
+            document.getElementById('letterDisplay').classList.remove('hidden');
+            document.getElementById('next3Btn').classList.remove('hidden');
+            completeSection(3);
+        }
+    };
+
+    // ---------- SECTION 4: Roasts ----------
+    document.getElementById('next4Btn').onclick = function() {
+        showSection(5);
+        completeSection(4);
+    };
+
+    // ---------- SECTION 5: Quiz ----------
+    let quizAnswers = [null, null, null];
+    let quizDone = false;
+    const quizQuestions = [
+        { q: "What's our special emoji combo?", options: ["💕💋", "🦇💛", "✨🌟", "🍦🍨"], correct: 0 },
+        { q: "Where did we meet?", options: ["Discord", "Instagram", "Telegram", "WhatsApp"], correct: 2 },
+        { q: "What's the colour of love?", options: ["Red", "Yellow", "Pink", "Purple"], correct: 1 }
+    ];
+
+    function renderQuiz() {
+        const container = document.getElementById('quizArea');
+        container.innerHTML = '';
+        quizQuestions.forEach((q, idx) => {
+            const div = document.createElement('div');
+            div.style.marginBottom = '20px';
+            div.innerHTML = `<strong style="color:#f7d44a;">${idx+1}. ${q.q}</strong>`;
+            q.options.forEach((opt, optIdx) => {
+                const btn = document.createElement('button');
+                btn.innerText = opt;
+                btn.className = 'quiz-option';
+                if (quizAnswers[idx] !== null) {
+                    if (quizAnswers[idx] === optIdx && quizAnswers[idx] === q.correct) btn.classList.add('correct');
+                    else if (quizAnswers[idx] === optIdx && quizAnswers[idx] !== q.correct) btn.classList.add('wrong');
+                    else if (quizAnswers[idx] !== null && optIdx === q.correct) btn.classList.add('correct');
+                }
+                btn.onclick = () => {
+                    quizAnswers[idx] = optIdx;
+                    renderQuiz();
+                    checkQuiz();
+                };
+                div.appendChild(btn);
+            });
+            container.appendChild(div);
+        });
+    }
+
+    function checkQuiz() {
+        const feedback = document.getElementById('quizFeedback');
+        const nextBtn = document.getElementById('next5Btn');
+        let allCorrect = true;
+        let allAnswered = true;
+        for (let i = 0; i < quizQuestions.length; i++) {
+            if (quizAnswers[i] === null) allAnswered = false;
+            if (quizAnswers[i] !== quizQuestions[i].correct) allCorrect = false;
+        }
+        if (allCorrect && allAnswered) {
+            feedback.innerHTML = '🎉 PERFECT! You know us so well! 💕';
+            nextBtn.classList.remove('hidden');
+            if (!quizDone) { quizDone = true; completeSection(5); }
+        } else if (allAnswered) {
+            feedback.innerHTML = '❌ Oops! Try again, Wifeyyyy! ❌';
+        } else {
+            feedback.innerHTML = '💫 Tap your answers above! 💫';
+        }
+        nextBtn.onclick = () => { if (quizDone) showSection(6); };
+    }
+
+    // ---------- SECTION 6: Hug ----------
+    document.getElementById('hugEmoji').onclick = function() {
+        this.style.transform = 'scale(1.3)';
+        setTimeout(() => this.style.transform = '', 300);
+        document.getElementById('hugMessage').classList.remove('hidden');
+        for (let i = 0; i < 15; i++) {
+            setTimeout(() => {
+                const heart = document.createElement('div');
+                heart.style.position = 'fixed';
+                heart.style.pointerEvents = 'none';
+                heart.style.zIndex = '9998';
+                heart.style.fontSize = '28px';
+                heart.style.left = (10 + Math.random() * 80) + 'vw';
+                heart.style.bottom = '-10px';
+                heart.innerText = ['💕', '💋', '✨', '💖'][Math.floor(Math.random() * 4)];
+                heart.style.animation = 'floatUpIceCream 3.5s ease-out forwards';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 4000);
+            }, i * 100);
+        }
+        if (!progress[6]) {
+            document.getElementById('next6Btn').classList.remove('hidden');
+            completeSection(6);
+        }
+    };
+
+    document.getElementById('next6Btn').onclick = () => { showSection(7); };
+
+    // ---------- SECTION 7: Moons + Celebration ----------
+    function initMoons() {
+        const startDate = new Date(2026, 1, 27);
+        const endDate = new Date(2026, 6, 19);
+        const diffDays = Math.floor((endDate - startDate) / (1000 * 60 * 60 * 24));
+        const moons = Math.round(diffDays / 29.53);
+        document.getElementById('moonsCount').innerText = moons + ' 🌙';
+    }
+
+    document.getElementById('celebrateBtn').onclick = function() {
+        const emojis = ['💕', '💋', '✨', '🌟', '💖', '💫', '🎉', '🎊', '🌹', '💗'];
+        for (let i = 0; i < 150; i++) {
+            const piece = document.createElement('div');
+            piece.className = 'confetti-piece';
+            piece.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            piece.style.left = Math.random() * 100 + 'vw';
+            piece.style.fontSize = (18 + Math.random() * 30) + 'px';
+            piece.style.animationDuration = (2 + Math.random() * 3) + 's';
+            piece.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(piece);
+            setTimeout(() => piece.remove(), 7000);
+        }
+        document.getElementById('finalMessage').innerHTML = '🎊 I LOVE YOU WIFEYYYY! 🎊<br>💕 You\'re 20 and still my favourite person 💕<br>🌙 Forever grateful to Telegram 💬<br>💋 Here\'s to infinite moons together! 💋';
+        completeSection(7);
+        for (let i = 0; i < 40; i++) {
+            setTimeout(() => {
+                const el = document.createElement('div');
+                el.style.position = 'fixed';
+                el.style.pointerEvents = 'none';
+                el.style.zIndex = '9998';
+                el.style.fontSize = (24 + Math.random() * 20) + 'px';
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.bottom = '-10px';
+                el.innerText = ['💕', '💋', '✨', '💖', '💫', '🌙'][Math.floor(Math.random() * 6)];
+                el.style.animation = 'floatUpIceCream ' + (3 + Math.random() * 2) + 's ease-out forwards';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 5000);
+            }, i * 150);
+        }
+    };
+
+    // ---------- NAVIGATION ----------
+    document.getElementById('next1Btn').onclick = () => { if (starCaught) showSection(2); };
+    document.getElementById('next2Btn').onclick = () => { if (progress[2]) showSection(3); };
+    document.getElementById('next3Btn').onclick = () => { if (letterOpened) showSection(4); };
+    document.getElementById('next4Btn').onclick = () => { showSection(5); };
+    document.getElementById('next5Btn').onclick = () => { if (quizDone) showSection(6); };
+    document.getElementById('next6Btn').onclick = () => { showSection(7); };
+
+    // ---------- LOCAL STORAGE ----------
+    function saveProgress() {
+        const data = { progress, starCaught, letterOpened, quizAnswers, quizDone, currentBookPage: currentPage };
+        localStorage.setItem('wifeyBirthday', JSON.stringify(data));
+    }
+
+    function loadProgress() {
+        const saved = localStorage.getItem('wifeyBirthday');
+        if (saved) {
+            try {
+                const data = JSON.parse(saved);
+                progress = data.progress || {1: false, 2: false, 3: false, 4: false, 5: false, 6: false, 7: false};
+                starCaught = data.starCaught || false;
+                letterOpened = data.letterOpened || false;
+                quizAnswers = data.quizAnswers || [null, null, null];
+                quizDone = data.quizDone || false;
+                if (data.currentBookPage !== undefined) currentPage = data.currentBookPage;
+                updateHeartbeat();
+                let last = 1;
+                for (let i = 7; i >= 1; i--) if (progress[i]) { last = i + 1; break; }
+                if (last > 7) last = 7;
+                showSection(Math.min(last, 7));
+                if (last > 1 && starCaught) {
+                    document.getElementById('next1Btn').classList.remove('hidden');
+                    document.getElementById('catchMsg').innerHTML = '<div class="star-catch-message">✨ You caught my heart! 💕</div>';
+                }
+                if (last > 2 && progress[2]) { document.getElementById('next2Btn').classList.remove('hidden'); }
+                if (last > 3 && letterOpened) { 
+                    document.getElementById('next3Btn').classList.remove('hidden');
+                    document.getElementById('letterDisplay').classList.remove('hidden');
+                    document.getElementById('envelope').classList.add('opened');
+                    document.getElementById('envelope').innerText = '💌';
+                }
+                if (last > 5 && quizDone) { document.getElementById('next5Btn').classList.remove('hidden'); }
+                if (last > 6 && progress[6]) { document.getElementById('next6Btn').classList.remove('hidden'); }
+                if (last === 7) { initMoons(); }
+                if (last === 2) { initBook(); }
+                if (last === 5) { renderQuiz(); }
+            } catch(e) { showSection(1); }
+        } else {
+            showSection(1);
+        }
+    }
+
+    window.addEventListener('beforeunload', saveProgress);
+    loadProgress();
+
+    // ---------- STARS BACKGROUND ----------
+    function setupStars() {
+        const canvas = document.getElementById('star-canvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Star {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.twinkle = Math.random() * Math.PI * 2;
+                this.speed = 0.02 + Math.random() * 0.03;
+            }
+            update() {
+                this.twinkle += this.speed;
+            }
+            draw(ctx) {
+                const alpha = 0.5 + 0.5 * Math.sin(this.twinkle);
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+                ctx.fill();
+            }
+        }
+        for (let i = 0; i < 150; i++) stars.push(new Star());
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let s of stars) {
+                s.update();
+                s.draw(ctx);
+            }
+            requestAnimationFrame(animate);
+        }
+        animate();
+    }
+
+    // ---------- ROSE PETALS ----------
+    function setupPetals() {
+        const canvas = document.getElementById('petal-canvas');
+        const ctx = canvas.getContext('2d');
+        let petals = [];
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Petal {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height - canvas.height;
+                this.size = 6 + Math.random() * 10;
+                this.speedY = 0.8 + Math.random() * 2;
+                this.speedX = (Math.random() - 0.5) * 0.6;
+                this.rotate = Math.random() * Math.PI * 2;
+                const colors = ['rgba(255, 200, 150, 0.6)', 'rgba(255, 180, 160, 0.6)', 'rgba(255, 215, 180, 0.6)', 'rgba(255, 160, 140, 0.6)'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.rotate += 0.02;
+                if (this.y > canvas.height + 50 || this.x < -50 || this.x > canvas.width + 50) {
+                    this.y = -30;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw(ctx) {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotate);
+                ctx.beginPath();
+                ctx.ellipse(0, 0, this.size / 2, this.size / 1.8, 0, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+        for (let i = 0; i < 50; i++) petals.push(new Petal());
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let p of petals) {
+                p.update();
+                p.draw(ctx);
+            }
+            requestAnimationFrame(animate);
+        }
+        animate();
+    }
+
+    const styleSheet = document.createElement('style');
+    styleSheet.innerText = `
+        @keyframes floatUpIceCream {
+            0% { transform: translateY(0) rotate(0deg) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(20deg) scale(1); opacity: 0; }
+        }
+    `;
+    document.head.appendChild(styleSheet);
+
+    setupStars();
+    setupPetals();
+</script>
+</body>
+</html>
